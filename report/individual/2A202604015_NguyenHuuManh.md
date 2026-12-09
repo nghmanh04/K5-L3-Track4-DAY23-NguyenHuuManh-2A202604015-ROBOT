@@ -82,7 +82,13 @@ Tuning normal với n_init=1: max_age=5/30/60 lần lượt HOTA 0.3674/0.4037/0
 
 Ví dụ từ `diagnose_C_tuning_events.csv`: seed 547703, t=43.8 s, person=0, ID 78→79, gap=1, turning=True, lookalike=True. `lookalike_C_frames.csv` lưu phép đối chiếu hình học máy sinh quanh sự kiện: ở 43.7 s, track 78 có IoU 0.885181 với người 0; ở 43.8 s, track 79 có IoU 0.858302 với người 0 và đồng thời 0.816143 với người 1. Hai box gần như chồng nhau; một track có thể giống hình học cả hai người, nhưng phép gán cuối vẫn một-một. Đây là bằng chứng về sự mơ hồ, không chứng minh mọi cặp IoU≥0.5 đều được evaluator gán.
 
-Đã sinh replay C `results/view_C_tuning0_normal.html` và replay D `results/view_tuning0_normal.html`. Lệnh tái tạo replay D: `python run_lab.py view --mssv 2A202604015 --index 0`, tua 43.7–44.1 s. **Giới hạn kiểm tra:** công cụ bị từ chối quyền điều khiển Brave nên chưa xem replay trực tiếp, không có ảnh chụp và không tuyên bố đã quan sát bằng mắt; phân tích ở đây dựa trên CSV và toạ độ khung. Các HTML không commit theo SUBMISSION.md.
+Đã mở trực tiếp replay C `results/view_C_tuning0_normal.html` bằng Google Chrome và kiểm tra hai khung 437–438 của seed 547703. Ở 43.7 s, nhãn **#78** màu tím nằm trên cụm box nhỏ chồng nhau phía bên phải vùng ảnh camera; sang 43.8 s, cụm này mang nhãn **#79** màu vàng và vị trí dịch sang trái. Thanh trạng thái cho thấy yaw rate lần lượt −0.49 và −0.36 rad/s, số track xuất ra giảm từ 5 xuống 4 trong khi vẫn có 11 người trong khung hình. Quan sát xác nhận nhãn track thay đổi ngay trong lúc camera quay; việc quy cụ thể cho person=0 dựa trên sự kiện và đối chiếu GT trong CSV, vì replay không hiển thị nhãn ID thật trên box nét đứt.
+
+![Replay C tại 43.7 s, khung 437: nhãn track 78 trước lần đổi ID](img/C_seed547703_frame437.png)
+
+![Replay C tại 43.8 s, khung 438: vùng box chồng nhau mang nhãn track 79](img/C_seed547703_frame438.png)
+
+Hai ảnh là ảnh chụp trực tiếp từ Chrome, mỗi ảnh dưới 60 KB, không sửa nội dung replay. Đã sinh thêm replay D `results/view_tuning0_normal.html`; lệnh tái tạo là `python run_lab.py view --mssv 2A202604015 --index 0`, tua 43.7–44.1 s. Phân tích sự kiện D bên dưới dựa trên CSV. Các HTML không commit theo SUBMISSION.md.
 
 Để sửa trường hợp này cần đặc trưng phân biệt tốt hơn (pose, dáng đi, nhiều góc nhìn), mô hình chuyển động qua che khuất hoặc trì hoãn quyết định bằng nhiều giả thuyết. Gallery ngoại hình đơn thuần không đủ khi áo giống nhau; cần cả ràng buộc không gian/thời gian và độ tin cậy khôi phục ID.
 
